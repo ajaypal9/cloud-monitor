@@ -8,6 +8,7 @@ export const dashboardConfig = {
   tabs: [
     { id: 'services', label: 'Services', icon: 'cloud', roles: ['admin', 'operator', 'viewer'] },
     { id: 'incidents', label: 'Incidents', icon: 'warning', roles: ['admin', 'operator'] },
+    { id: 'onboarding', label: 'Onboarding', icon: 'person', roles: ['admin', 'operator'] },
   ],
 
   serviceCard: {
@@ -135,6 +136,31 @@ export const dashboardConfig = {
     intervalMs: 30000,
     defaultEnabled: false,
   },
+
+  onboardingForm: {
+    steps: [
+      {
+        id: "personal",
+        label: "Personal Info",
+        fields: [
+          { id: "fullName", label: "Full Name", type: "text", required: true },
+          { id: "email", label: "Email", type: "email", required: true }
+        ]
+      },
+      {
+        id: "address",
+        label: "Address",
+        fields: [
+          { id: "country", label: "Country", type: "autocomplete-async", endpoint: "countries", required: true }
+        ]
+      },
+      {
+        id: "review",
+        label: "Review & Submit",
+        type: "review"
+      }
+    ]
+  },
 };
 
 // Centralized severity config — single source of truth for colors/labels
@@ -155,3 +181,32 @@ export const STATUS_CONFIG = {
   acknowledged: { label: 'Acknowledged', color: '#ffa726', bg: 'rgba(255,167,38,0.16)', dotColor: '#ffa726' },
   resolved: { label: 'Resolved', color: '#66bb6a', bg: 'rgba(102,187,106,0.16)', dotColor: '#66bb6a' },
 };
+
+
+export const REGEX = {
+  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+};
+
+/** @returns {string | null} Error message or null if valid */
+export const getFieldError = (value, field) => {
+  const raw = value === undefined || value === null ? '' : String(value);
+  const v = raw.trim();
+  if (field.required && !v) {
+    return `${field.label || field.id} is required`;
+  }
+  if (!field.required && !v) {
+    return null;
+  }
+  switch (field.type) {
+    case 'text':
+      return v.length < 2 ? 'Must be at least 2 characters' : null;
+    case 'email':
+      return REGEX.email.test(v) ? null : 'Enter a valid email address';
+    case 'autocomplete-async':
+      return field.required && !v ? 'Please select a country' : null;
+    default:
+      return null;
+  }
+};
+
+export const validateField = (value, field) => !getFieldError(value, field);

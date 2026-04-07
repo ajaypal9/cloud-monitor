@@ -25,12 +25,12 @@ describe('getVisibleTabs', () => {
 
   it('admin sees all tabs', () => {
     const visible = getVisibleTabs(tabs, ROLES.ADMIN);
-    expect(visible.map((t) => t.id)).toEqual(['services', 'incidents']);
+    expect(visible.map((t) => t.id)).toEqual(['services', 'incidents', 'onboarding']);
   });
 
   it('operator sees all tabs', () => {
     const visible = getVisibleTabs(tabs, ROLES.OPERATOR);
-    expect(visible.map((t) => t.id)).toEqual(['services', 'incidents']);
+    expect(visible.map((t) => t.id)).toEqual(['services', 'incidents', 'onboarding']);
   });
 
   it('viewer only sees services tab', () => {

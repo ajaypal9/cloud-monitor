@@ -13,6 +13,7 @@ import { getVisibleTabs } from './roles/roleConfig.js';
 import { ROLES, DEFAULT_ROLE } from './roles/roleConfig.js';
 import ServicesPage from './pages/ServicesPage.jsx';
 import IncidentsPage from './pages/IncidentsPage.jsx';
+import OnboardingPage from './pages/OnboardingPage.jsx';
 
 const App = () => {
   const [activeTab, setActiveTab] = useState('services');
@@ -235,6 +236,12 @@ const App = () => {
             userRole={userRole}
             services={services}
             onSnackbar={handleSnackbar}
+          />
+        )}
+        {activeTab === 'onboarding' && (
+          <OnboardingPage
+            onSnackbar={handleSnackbar}
+            onComplete={() => setActiveTab('services')}
           />
         )}
       </Box>
